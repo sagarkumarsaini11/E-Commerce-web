@@ -1,14 +1,13 @@
 import express from "express";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 import userRouter from "./Routes/user.js";
 import productRouter from "./Routes/product.js";
 import cartRouter from "./Routes/cart.js";
 import addressRouter from "./Routes/address.js";
-import paymentRouter from './Routes/payment.js';
+import paymentRouter from "./Routes/payment.js";
 import cors from "cors";
 
-dotenv.config();
+
 
 const app = express();
 
@@ -38,11 +37,11 @@ app.use("/api/cart", cartRouter);
 app.use("/api/address", addressRouter);
 
 //  payment Router
-app.use('/api/payment', paymentRouter);
+app.use("/api/payment", paymentRouter);
 
 mongoose
   .connect(
-    process.env.MONGODB_URL,
+    "mongodb+srv://sagarsaini:HQZSDf8BlfBuH7sh@cluster0.fzk7jvi.mongodb.net/",
     {
       dbName: "MERN_E_Commerce",
     }
